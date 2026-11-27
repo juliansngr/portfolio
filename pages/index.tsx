@@ -1,128 +1,144 @@
-import Image from "next/image";
+import Head from "next/head";
 import { Space_Grotesk } from "next/font/google";
 import AppIcon from "@/components/AppIcon";
+import IconStack from "@/components/IconStack";
+import ProfilePortrait from "@/components/ProfilePortrait";
 
-const geistMono = Space_Grotesk({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
+const projects = [
+  {
+    label: "reactify",
+    description: "Music streaming app",
+    href: "https://spotify.juliansngr.dev/",
+    src: "/images/reactify-icon.webp",
+  },
+  {
+    label: "leihweise",
+    description: "Rentable equipment marketplace",
+    href: "https://leihweise.juliansngr.dev/",
+    src: "/images/leihweise-icon.webp",
+  },
+  {
+    label: "tekkmekk",
+    description: "Music festival",
+    href: "https://www.instagram.com/tekkmekk.festival/",
+    src: "/images/tekkmekk-icon.webp",
+  },
+  {
+    label: "producer academy",
+    description: "Music production school",
+    href: "https://produceracademy.net/",
+    src: "/images/producer-academy-icon.webp",
+  },
+];
+
 export default function Home() {
   return (
-    <div
-      className={`${geistMono.className} flex flex-col bg-white pt-10 p-8 w-full items-center mt-0 sm:mt-20  font-[family-name:var(--font-geist-sans)]`}
-    >
-      <main className="flex flex-col justify-center">
-        {/* Me Section */}
-        <span className="flex items-center gap-2">
-          <h2 className="text-2xl sm:text-4xl font-light">
-            Hi, my name is <span className="font-bold">Julian</span>
-          </h2>
-          <Image
-            src="/images/pb.webp"
-            alt="me"
-            width={60}
-            height={60}
-            className="rounded-full"
-          />
-        </span>
-        {/* Description */}
-        <span className="text-md sm:text-lg font-light">
-          <p className="mb-8">
-            I&apos;m a 24 years old Full Stack Developer
-            <br />
-            with additional expertise in Graphic Design, SEO and Marketing.
-          </p>
-        </span>
-        {/* Coding Projects */}
-        <span className="flex flex-col sm:items-center sm:flex-row gap-2 mb-8">
-          <h2 className="text-xl sm:text-2xl font-light">
-            I&apos;m currently working on
-          </h2>
+    <>
+      <Head>
+        <title>Julian Dürr — Entrepreneur, designer & developer</title>
+        <meta
+          name="description"
+          content="Entrepreneur from Cologne, Germany, working in textile printing. Full-stack development, graphic design, SEO & marketing. Currently building Printwerk Leverkusen and Streamwear."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      <div className={`${spaceGrotesk.className} portfolio`}>
+        <main className="portfolio-content">
+          <header className="intro">
+            <div className="intro-greeting">
+              <h1>
+                Hi, my name is{" "}
+                <span className="name-with-portrait">
+                  <strong>Julian</strong>
+                  <ProfilePortrait />
+                </span>
+              </h1>
+            </div>
+            <p className="intro-headline">
+              I build brands, print ideas
+              <br className="intro-break" /> & make things happen.
+            </p>
+            <p className="intro-description">
+              I&apos;m 25, an entrepreneur from Cologne, Germany, building a
+              business in textile printing and bringing ideas to life. My toolkit
+              spans full-stack development, graphic design, SEO, marketing & a
+              little bit of everything.
+            </p>
+          </header>
 
-          <span className="flex items-center gap-2 group/animation">
-            <AppIcon
-              href="https://spotify.juliansngr.dev/"
-              src="/images/reactify-icon.webp"
-              alt="me"
-              tooltip="reactify | music streaming app"
-              className="sm:translate-x-3 sm:rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="https://app.mon-ey.com"
-              src="/images/mon-ey-icon.webp"
-              alt="mon-ey-icon"
-              tooltip="mon-ey | intelligent finance tracker"
-              className="sm:-translate-x-3 sm:-rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="https://leihweise.juliansngr.dev/"
-              src="/images/leihweise-icon.webp"
-              alt="leihweise-icon"
-              tooltip="leihweise | rentable equipment marketplace"
-              className="sm:-translate-x-9 sm:rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-          </span>
-        </span>
-        {/* Other Projects */}
-        <span className="flex flex-col sm:items-center sm:flex-row gap-2 mb-8">
-          <h2 className="text-xl sm:text-2xl font-light">
-            Aside from coding, I&apos;ve also worked on
-          </h2>
-          <span className="flex items-center gap-2 group/animation">
-            <AppIcon
-              href="https://www.instagram.com/tekkmekk.festival/"
-              src="/images/tekkmekk-icon.webp"
-              alt="me"
-              tooltip="tekkmekk | music festival"
-              className="sm:translate-x-3 sm:-rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="https://produceracademy.net/"
-              src="/images/producer-academy-icon.webp"
-              alt="me"
-              tooltip="producer academy | music production school"
-              className="sm:-translate-x-3 sm:rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="https://streamwear.shop/"
-              src="/images/streamwear-icon.webp"
-              alt="streamwear-icon"
-              tooltip="streamwear | merchandise store"
-              className="sm:-translate-x-9 sm:-rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-          </span>
-        </span>
-        {/* Contact */}
-        <span className="flex flex-col sm:items-center sm:flex-row gap-2">
-          <h2 className="text-xl sm:text-2xl font-light">
-            Feel free to contact me via
-          </h2>
-          <span className="flex items-center gap-2 group/animation">
-            <AppIcon
-              href="https://www.linkedin.com/in/julian-d%C3%BCrr/"
-              src="/images/linkedin-icon.webp"
-              alt="me"
-              tooltip="@julian-dürr"
-              className="sm:translate-x-3 sm:rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="mailto:julian.andreduerr@web.de"
-              src="/images/mail-icon.webp"
-              alt="me"
-              tooltip="@julian.andreduerr@web.de"
-              className="sm:-translate-x-3 sm:-rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-            <AppIcon
-              href="https://www.instagram.com/julian.sngr/"
-              src="/images/instagram-icon.webp"
-              alt="instagram-icon"
-              tooltip="@julian.sngr"
-              className="sm:-translate-x-9 sm:rotate-12 group-hover/animation:translate-x-0 group-hover/animation:rotate-0 transition-all duration-300 hover:scale-110"
-            />
-          </span>
-        </span>
-      </main>
-    </div>
+          <section className="project-section current-projects" aria-labelledby="current-heading">
+            <h2 id="current-heading" className="section-heading">
+              <span className="status-dot" aria-hidden="true" />
+              Currently working on
+            </h2>
+            <IconStack className="featured-projects">
+              <AppIcon
+                href="https://printwerk-leverkusen.de/"
+                src="/images/printwerk-icon.webp"
+                label="Printwerk Leverkusen"
+                description="Textile printing & design"
+                featured
+              />
+              <AppIcon
+                href="https://streamwear.shop/"
+                src="/images/streamwear-icon.webp"
+                label="Streamwear"
+                description="Merchandise & e-commerce"
+                featured
+              />
+            </IconStack>
+            <p className="touch-hint">Tap to explore · tap again to visit</p>
+          </section>
+
+          <section className="project-section past-projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading" className="section-heading">
+              A few other things I&apos;ve built
+            </h2>
+            <IconStack className="other-projects">
+              {projects.map((project) => (
+                <AppIcon key={project.label} {...project} />
+              ))}
+            </IconStack>
+          </section>
+
+          <footer className="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading" className="section-heading">
+              Feel free to contact me via
+            </h2>
+            <IconStack className="contact-icons">
+              <AppIcon
+                href="https://www.linkedin.com/in/julian-d%C3%BCrr/"
+                src="/images/linkedin-icon.webp"
+                label="LinkedIn"
+                description="Julian Dürr"
+              />
+              <AppIcon
+                href="mailto:julian@streamwear.shop"
+                src="/images/mail-icon.webp"
+                label="Email"
+                description="julian@streamwear.shop"
+              />
+              <AppIcon
+                href="https://www.instagram.com/julian.sngr/"
+                src="/images/instagram-icon.webp"
+                label="Instagram"
+                description="@julian.sngr"
+              />
+              <AppIcon
+                href="https://discord.com/users/553144882575835138"
+                src="/images/discord-icon.webp"
+                label="Discord"
+                description="Chat with me on Discord"
+              />
+            </IconStack>
+          </footer>
+        </main>
+      </div>
+    </>
   );
 }
